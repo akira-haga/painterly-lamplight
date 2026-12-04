@@ -5,6 +5,8 @@ const SAMPLE_FRAMES = 30;
 const GIVE_UP_FRAMES = 20;
 const LOW_FRAME_MS = 60;
 
+export const LOW_DPR = 0.5;
+
 export type QualityLevel = "normal" | "low";
 
 export function createQualityProbe(

@@ -39,5 +39,5 @@ export class GrainNode extends THREE.Node<"vec4"> {
   }
 }
 
-export const grainPass = (colorNode: THREE.Node<"vec4">, amount = 0.12) =>
+export const grainPass = (colorNode: THREE.Node<"vec4">, amount = 0.06) =>
   nodeObject(new GrainNode(colorNode, amount));
