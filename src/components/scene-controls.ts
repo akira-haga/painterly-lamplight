@@ -158,7 +158,7 @@ export function useSceneControls(nodes: SceneNodes, invalidate: () => void) {
           applyRadius(value, context.get("quality")),
       },
       grainAmount: {
-        value: 0.015,
+        value: 0.12,
         min: 0,
         max: 0.15,
         step: 0.0025,
@@ -190,10 +190,10 @@ export function useSceneControls(nodes: SceneNodes, invalidate: () => void) {
           onChange: (value: number) => update(outlineNode.depthWeight, value),
         },
         lumaWeight: {
-          value: 1.2,
+          value: 0.16,
           min: 0,
           max: 2,
-          step: 0.05,
+          step: 0.01,
           label: "luma",
           onChange: (value: number) => update(outlineNode.lumaWeight, value),
         },
@@ -372,7 +372,7 @@ export function useSceneControls(nodes: SceneNodes, invalidate: () => void) {
             ),
         },
         brushColor: {
-          value: "#D9633F",
+          value: "#FFE8B7",
           label: "color",
           onChange: (value: string) => updateColor(brushNode.color, value),
         },

@@ -37,7 +37,7 @@ function App() {
         flat
         frameloop="demand"
         dpr={[1, 1]}
-        camera={{ position: [10, 4, 10], fov: 22.9 }}
+        camera={{ position: [16, 4, 16], fov: 22.9 }}
         gl={async (props) => {
           const forceWebGL = new URLSearchParams(location.search).has("webgl");
           const renderer = new THREE.WebGPURenderer({
@@ -53,11 +53,11 @@ function App() {
           return renderer;
         }}
       >
-        <color attach="background" args={["#E7E7E7"]} />
+        <color attach="background" args={["#14161f"]} />
         <Suspense fallback={null}>
           <Scene onAutoLow={handleAutoLow} onReady={handleReady} />
         </Suspense>
-        <OrbitControls />
+        <OrbitControls maxPolarAngle={Math.PI / 2} />
       </Canvas>
 
       {autoLow && entered && (

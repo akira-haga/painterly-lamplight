@@ -87,7 +87,7 @@ export class OutlineNode extends THREE.Node<"vec4"> {
     this.wobbleAmount = uniform(1.8);
     this.wobbleScale = uniform(6);
     this.depthWeight = uniform(1);
-    this.lumaWeight = uniform(1.2);
+    this.lumaWeight = uniform(0.16);
     this.threshold = uniform(0.08);
     this.softness = uniform(0.1);
     this.strength = uniform(0.85);
