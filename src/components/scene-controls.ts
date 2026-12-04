@@ -5,7 +5,7 @@ import type { FinalNode } from "../effects/FinalNode";
 import type { GrainNode } from "../effects/GrainNode";
 import type { KuwaharaNode } from "../effects/KuwaharaNode";
 import type { OutlineNode } from "../effects/OutlineNode";
-import { LOW_DPR } from "../lib/auto-quality";
+import { LOW_KUWAHARA_SCALE } from "../lib/auto-quality";
 
 type SceneNodes = {
   renderPipeline: THREE.RenderPipeline;
@@ -13,6 +13,7 @@ type SceneNodes = {
   grainNode: GrainNode;
   tensorNode: THREE.Node;
   kuwaharaNode: KuwaharaNode;
+  kuwaharaTexture: THREE.RTTNode;
   outlineNode: OutlineNode;
   finalNode: FinalNode;
 };
@@ -45,6 +46,7 @@ export function useSceneControls(nodes: SceneNodes, invalidate: () => void) {
     grainNode,
     tensorNode,
     kuwaharaNode,
+    kuwaharaTexture,
     outlineNode,
     finalNode,
   } = nodes;
@@ -78,11 +80,11 @@ export function useSceneControls(nodes: SceneNodes, invalidate: () => void) {
     quality: string,
   ) => update(brushNode.strength, enabled && quality !== "low" ? strength : 0);
 
-  const applyRadius = (radius: number, quality: string) =>
-    update(
-      kuwaharaNode.radius,
-      quality === "low" ? Math.max(1, Math.round(radius * LOW_DPR)) : radius,
-    );
+  const applyKuwahara = (radius: number, quality: string) => {
+    const scale = quality === "low" ? LOW_KUWAHARA_SCALE : 1;
+    kuwaharaTexture.setResolutionScale(scale);
+    update(kuwaharaNode.radius, Math.max(1, Math.round(radius * scale)));
+  };
 
   const applyOutlineStrength = (enabled: boolean, strength: number) =>
     update(outlineNode.strength, enabled ? strength : 0);
@@ -94,7 +96,7 @@ export function useSceneControls(nodes: SceneNodes, invalidate: () => void) {
         options: { auto: "auto", normal: "normal", low: "low" },
         transient: false,
         onChange: (value: string, _path, context) => {
-          applyRadius(context.get("radius"), value);
+          applyKuwahara(context.get("radius"), value);
           applyBrushStrength(
             context.get("brush.brushEnabled"),
             context.get("brush.brushStrength"),
@@ -156,7 +158,7 @@ export function useSceneControls(nodes: SceneNodes, invalidate: () => void) {
         max: 20,
         step: 1,
         onChange: (value: number, _path, context) =>
-          applyRadius(value, context.get("quality")),
+          applyKuwahara(value, context.get("quality")),
       },
       grainAmount: {
         value: 0.06,
