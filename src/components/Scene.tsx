@@ -10,7 +10,7 @@ import { tensorPass } from "../effects/TensorNode";
 import { kuwaharaPass, type KuwaharaNode } from "../effects/KuwaharaNode";
 import { outlinePass, type OutlineNode } from "../effects/OutlineNode";
 import { finalPass, type FinalNode } from "../effects/FinalNode";
-import { createQualityProbe, LOW_DPR } from "../lib/auto-quality";
+import { createQualityProbe } from "../lib/auto-quality";
 import { requestFrames, stopFrames } from "../lib/render-ticker";
 import { useSceneControls } from "./scene-controls";
 import { Model } from "./Model";
@@ -31,7 +31,6 @@ export function Scene({
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera);
   const invalidate = useThree((s) => s.invalidate);
-  const setDpr = useThree((s) => s.setDpr);
 
   // https://unsplash.com/photos/vS3idIiYxX0
   const paperTexture = useTexture("/textures/paper.jpg", (loaded) => {
@@ -55,8 +54,9 @@ export function Scene({
       grainedColor,
       tensorNode,
     ) as unknown as KuwaharaNode;
+    const kuwaharaTexture = rtt(kuwaharaNode);
     const outlineNode = outlinePass(
-      rtt(kuwaharaNode),
+      kuwaharaTexture,
       depth,
       camera as THREE.PerspectiveCamera,
       paperTexture,
@@ -73,6 +73,7 @@ export function Scene({
       grainNode,
       tensorNode,
       kuwaharaNode,
+      kuwaharaTexture,
       outlineNode,
       finalNode,
     };
@@ -86,11 +87,6 @@ export function Scene({
   const lowQuality = quality === "low";
   const isMeasuring = quality === "auto";
   const hasDrawn = useRef(false);
-
-  useEffect(() => {
-    setDpr(lowQuality ? LOW_DPR : 1);
-    invalidate();
-  }, [lowQuality, setDpr, invalidate]);
 
   useEffect(() => {
     if (!new URLSearchParams(location.search).has("low")) return;
