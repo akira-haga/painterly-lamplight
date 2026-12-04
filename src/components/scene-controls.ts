@@ -5,6 +5,7 @@ import type { FinalNode } from "../effects/FinalNode";
 import type { GrainNode } from "../effects/GrainNode";
 import type { KuwaharaNode } from "../effects/KuwaharaNode";
 import type { OutlineNode } from "../effects/OutlineNode";
+import { LOW_DPR } from "../lib/auto-quality";
 
 type SceneNodes = {
   renderPipeline: THREE.RenderPipeline;
@@ -80,7 +81,7 @@ export function useSceneControls(nodes: SceneNodes, invalidate: () => void) {
   const applyRadius = (radius: number, quality: string) =>
     update(
       kuwaharaNode.radius,
-      quality === "low" ? Math.min(radius, 4) : radius,
+      quality === "low" ? Math.max(1, Math.round(radius * LOW_DPR)) : radius,
     );
 
   const applyOutlineStrength = (enabled: boolean, strength: number) =>
@@ -158,7 +159,7 @@ export function useSceneControls(nodes: SceneNodes, invalidate: () => void) {
           applyRadius(value, context.get("quality")),
       },
       grainAmount: {
-        value: 0.12,
+        value: 0.06,
         min: 0,
         max: 0.15,
         step: 0.0025,
@@ -372,7 +373,7 @@ export function useSceneControls(nodes: SceneNodes, invalidate: () => void) {
             ),
         },
         brushColor: {
-          value: "#FFE8B7",
+          value: "#fff",
           label: "color",
           onChange: (value: string) => updateColor(brushNode.color, value),
         },
@@ -401,7 +402,7 @@ export function useSceneControls(nodes: SceneNodes, invalidate: () => void) {
           onChange: (value: number) => update(brushNode.lifetime, value),
         },
         brushStrength: {
-          value: 0.9,
+          value: 0.1,
           min: 0,
           max: 1,
           step: 0.05,
