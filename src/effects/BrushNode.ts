@@ -47,7 +47,7 @@ export class BrushNode extends THREE.Node<"vec4"> {
     this.strength = uniform(0.9);
     this.breakAmount = uniform(0.35);
     this.breakScale = uniform(60);
-    this.color = uniform(new THREE.Color("#D9633F"));
+    this.color = uniform(new THREE.Color("#FFE8B7"));
     this.hasStroke = uniform(false).onFrameUpdate(() => {
       const now = performance.now() / 1000;
       return this.trail.some(

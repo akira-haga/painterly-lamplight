@@ -15,7 +15,7 @@ export class GrainNode extends THREE.Node<"vec4"> {
   colorNode: THREE.Node<"vec4">;
   amount: THREE.UniformNode<"float", number>;
 
-  constructor(colorNode: THREE.Node<"vec4">, amount = 0.015) {
+  constructor(colorNode: THREE.Node<"vec4">, amount = 0.12) {
     super("vec4");
     this.colorNode = colorNode;
     this.amount = uniform(amount);
@@ -39,5 +39,5 @@ export class GrainNode extends THREE.Node<"vec4"> {
   }
 }
 
-export const grainPass = (colorNode: THREE.Node<"vec4">, amount = 0.015) =>
+export const grainPass = (colorNode: THREE.Node<"vec4">, amount = 0.12) =>
   nodeObject(new GrainNode(colorNode, amount));
